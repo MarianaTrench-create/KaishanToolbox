@@ -2,6 +2,9 @@
 -dontwarn com.tom_roush.pdfbox.**
 -keep class com.google.mlkit.** { *; }
 -dontwarn com.google.mlkit.**
+# ML Kit MediaPipe/selfie segmentation registers Java methods from native JNI at runtime.
+# Without this keep rule R8 removes zzhr.zzb(long), causing SIGABRT when loading libxeno_native.so.
+-keep class com.google.android.gms.internal.mlkit_vision_** { *; }
 -keep class com.github.junrar.** { *; }
 -dontwarn com.github.junrar.**
 -keep class org.apache.commons.compress.** { *; }

@@ -1,7 +1,7 @@
 # Release 签名说明
 
-`v1.0.0` 是课程实践与首次开源展示构建，`assembleRelease` 默认使用 Android Debug
-证书签名，因此可以直接安装，但**不适合作为长期正式发布密钥**。
+`v1.0.0`、`v1.0.1` 是课程实践与开源展示构建，`assembleRelease` 默认使用 Android
+Debug 证书签名，因此可以直接安装，但**不适合作为长期正式发布密钥**。
 
 Debug 证书 SHA-256：
 

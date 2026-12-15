@@ -20,12 +20,12 @@
 | Release 构建 | `.\gradlew.bat assembleRelease` | 通过（R8 + 资源压缩） |
 | APK 签名校验 | `apksigner verify --verbose --print-certs` | v2 签名有效 |
 
-最终发布 APK：
+最终 `v1.0.1` 发布 APK：
 
 | 资产 | 字节数 | SHA-256 |
 | --- | --- | --- |
-| `KaishanToolbox-1.0.0-arm64-v8a.apk` | 94,981,209 | `20DA743B9285E9F67F90CD97DEB7A68336AAE564BDEAFD452F2C7CE007197FFB` |
-| `KaishanToolbox-1.0.0-armeabi-v7a.apk` | 74,400,485 | `E2CDF4508893ACA6CBA362124DC29DCB2B138EA9FECCF910D9844775CBCAF821` |
+| `KaishanToolbox-1.0.1-arm64-v8a.apk` | 95,767,641 | `24124A806E1E74024D16549CC24082839870F2090D412919D0E8F26E4CEC2F18` |
+| `KaishanToolbox-1.0.1-armeabi-v7a.apk` | 75,186,917 | `124A388C08B5D3EFBB666B7B75C12AA5BDBA6341284F0E33B31E53F80B8D256B` |
 
 两者权限均为 `WAKE_LOCK` 与应用内部动态接收器权限，不含 `INTERNET` 或
 `ACCESS_NETWORK_STATE`。
@@ -65,6 +65,18 @@
 长时间 I/O 等待；逐项以独立进程执行时均在数秒内通过，且应用界面与核心处理器本身
 没有崩溃。该现象属于测试进程资源累积，不是单功能失败。
 
+## v1.0.1 抠图闪退回归
+
+- 现象：v1.0.0 Release 在“抠图 → 选择图片 → 人像 AI 分割”时闪退；Debug 版本正常。
+- 根因：R8 裁剪了 `com.google.android.gms.internal.mlkit_vision_mediapipe.zzhr`
+  的运行时 JNI 注册方法 `zzb(long)`，加载 `libxeno_native.so` 时触发 SIGABRT。
+- 修复：在 `app/proguard-rules.pro` 中完整保留 `mlkit_vision_*` 内部类和成员。
+- 回归守卫：`scripts/verify_release_mlkit_jni.ps1` 直接检查 Release DEX。
+  - 旧 v1.0.0 APK：检查失败，`zzhr` 无方法；
+  - 新 v1.0.1 APK：检查通过，保留 `byte[][] zzb(long)`。
+- 真机复测：修复版 Release 完成人像分割，显示“抠图结果”，保存透明 PNG 成功
+  （设备输出文件 13,425 字节），进程保持存活；Dropbox 无新增 `data_app_native_crash`。
+
 ## 真机界面冒烟
 
 - 冷启动：`am start -W` 成功，`TotalTime=1257 ms`。
@@ -80,6 +92,6 @@
 - 所有 18 个页面完成编译、导航接线和冒烟；涉及系统文件选择器/相机的长流程基于同一
   组处理器测试验证，未对每个页面逐一录制操作视频。
 - Office 测试使用真实公开 PPTX 样本；复杂 Office 样式不做像素级还原承诺。
-- Release 构建在 `v1.0.0` 使用 Android Debug 证书签名，详见
+- Release 构建在 `v1.0.0`、`v1.0.1` 使用 Android Debug 证书签名，详见
   `docs/release-signing.md`。
 

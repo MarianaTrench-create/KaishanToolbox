@@ -15,6 +15,12 @@
 ```
 
 6. 如修改了设备端处理逻辑，请补充 `androidTest` 用例，并在 PR 中注明真实测试设备、Android 版本和结果。
+7. 如修改 ML Kit、R8/ProGuard 或原生依赖，请构建 Release 后运行：
+
+```powershell
+pwsh .\scripts\verify_release_mlkit_jni.ps1 `
+  -ApkPath .\app\build\outputs\apk\release\app-release.apk
+```
 
 ## 代码风格
 
