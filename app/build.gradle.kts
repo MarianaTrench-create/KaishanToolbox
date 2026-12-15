@@ -13,8 +13,8 @@ android {
         applicationId = "com.kaishantoolbox.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10_000
-        versionName = "1.0.0"
+        versionCode = 10_001
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

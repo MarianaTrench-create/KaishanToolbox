@@ -1,5 +1,19 @@
 # 更新日志
 
+## 1.0.1 — 2026-12-15
+
+### 修复
+
+- 修复 Release 版本点击“抠图 → 人像 AI 分割”时闪退的问题。
+- 根因是 R8 裁剪了 ML Kit JNI 运行时注册所需的 `mlkit_vision_mediapipe.zzhr.zzb(long)` 方法，导致 `libxeno_native.so` 注册失败并触发 SIGABRT。
+- 在 `proguard-rules.pro` 中完整保留 ML Kit 内部 `mlkit_vision_*` 类和成员。
+
+### 质量保障
+
+- 新增 `scripts/verify_release_mlkit_jni.ps1`，直接检查 Release APK 的 DEX 方法表。
+- Android CI 增加 Release 构建与 JNI 回归守卫。
+- vivo V1981A 真机复测修复版：人像分割、结果预览和透明 PNG 保存均成功，无新增 native crash。
+
 ## 1.0.0 — 2026-12-15
 
 首个公开版本。

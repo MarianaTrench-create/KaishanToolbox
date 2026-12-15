@@ -44,14 +44,14 @@
 - `arm64-v8a`：绝大多数近年 Android 手机，推荐优先安装。
 - `armeabi-v7a`：32 位 ARM 设备。
 
-`v1.0.0` 发布包大小：`arm64-v8a` 约 90.6 MiB（94,981,209 字节），`armeabi-v7a`
-约 71.0 MiB（74,400,485 字节）；SHA-256 见 [release/SHA256SUMS.txt](release/SHA256SUMS.txt)。
+当前 `v1.0.1` 发布包大小：`arm64-v8a` 约 91.3 MiB（95,767,641 字节），`armeabi-v7a`
+约 71.7 MiB（75,186,917 字节）；SHA-256 见 [release/SHA256SUMS.txt](release/SHA256SUMS.txt)。
 
 ```powershell
-adb install -r .\KaishanToolbox-1.0.0-arm64-v8a.apk
+adb install -r .\KaishanToolbox-1.0.1-arm64-v8a.apk
 ```
 
-系统要求：Android 10（API 29）及以上。首次版本使用 Android Debug 证书签名，便于开源展示与直接安装；需要长期升级或上架时应替换为自己的发布签名，详见 [docs/release-signing.md](docs/release-signing.md)。
+系统要求：Android 10（API 29）及以上。当前 `1.0.x` 版本使用 Android Debug 证书签名，便于开源展示与直接安装；需要长期升级或上架时应替换为自己的发布签名，详见 [docs/release-signing.md](docs/release-signing.md)。
 
 ## 从源码构建
 
@@ -75,6 +75,10 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17\"
 # 或按 ABI 生成更小的 Release APK
 .\gradlew.bat assembleRelease -PtargetAbi=arm64-v8a
 .\gradlew.bat assembleRelease -PtargetAbi=armeabi-v7a
+
+# 验证 Release DEX 保留了 ML Kit JNI 注册方法
+pwsh .\scripts\verify_release_mlkit_jni.ps1 `
+  -ApkPath .\app\build\outputs\apk\release\app-release.apk
 ```
 
 Windows 下 Android Gradle Plugin 9 要求工程路径为 ASCII；请克隆到 `D:\CodexWorktrees\KaishanToolbox` 等纯英文路径构建。
@@ -97,6 +101,7 @@ Windows 下 Android Gradle Plugin 9 要求工程路径为 ASCII；请克隆到 `
 - `lintDebug`：0 error。
 - `assembleRelease`：R8 混淆与资源压缩通过，APK 签名与包信息已校验。
 - R8 Release 在 vivo V1981A 上冷启动 330 ms，并实际生成二维码。
+- `v1.0.1` 修复 Release 抠图时 ML Kit JNI 注册被 R8 裁剪导致的 native crash；真机完成人像分割、结果预览与透明 PNG 保存。
 
 完整证据、限制与复现命令见 [docs/test-report.md](docs/test-report.md)。
 
