@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val targetAbi = providers.gradleProperty("targetAbi").orNull?.lowercase()
+
 android {
     namespace = "com.kaishantoolbox.app"
     compileSdk = 37
@@ -47,8 +49,12 @@ android {
 
     defaultConfig {
         ndk {
-            // OpenCV ships four ABIs; phone distribution targets real devices only.
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            // OpenCV ships four ABIs; release automation can request one ABI with -PtargetAbi.
+            abiFilters += when (targetAbi) {
+                "arm64", "arm64-v8a" -> listOf("arm64-v8a")
+                "arm32", "armeabi-v7a" -> listOf("armeabi-v7a")
+                else -> listOf("arm64-v8a", "armeabi-v7a")
+            }
         }
     }
 
@@ -65,7 +71,6 @@ android {
     lint {
         abortOnError = true
         warningsAsErrors = false
-        disable += "LogNotTimber"
     }
 }
 
@@ -93,14 +98,12 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.opencv)
 
-    implementation(libs.poi.android)
-    implementation(libs.poi.android.proguard)
+    implementation(files("libs/poishadow-all.jar"))
     implementation(libs.pdfbox.android)
     implementation(libs.media3.transformer)
     implementation(libs.media3.effect)
     implementation(libs.media3.common)
     implementation(libs.zip4j)
-    implementation(libs.commons.compress)
     implementation(libs.xz)
     implementation(libs.junrar)
 

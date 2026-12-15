@@ -12,10 +12,8 @@ mlkit-text = "16.0.1"
 mlkit-barcode = "17.3.0"
 mlkit-selfie = "16.0.0-beta6"
 zxing = "3.5.4"
-poi-android = "3.17"
 pdfbox = "2.0.27.0"
 zip4j = "2.11.5"
-commons-compress = "1.28.0"
 xz = "1.10"
 junrar = "7.5.5"
 junit = "4.13.2"
@@ -49,14 +47,11 @@ mlkit-segmentation-selfie = { group = "com.google.mlkit", name = "segmentation-s
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 opencv = { group = "org.opencv", name = "opencv", version.ref = "opencv" }
 
-poi-android = { group = "com.github.SUPERCILEX.poi-android", name = "poi", version.ref = "poi-android" }
-poi-android-proguard = { group = "com.github.SUPERCILEX.poi-android", name = "proguard", version.ref = "poi-android" }
 pdfbox-android = { group = "com.tom-roush", name = "pdfbox-android", version.ref = "pdfbox" }
 media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
 media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
 media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3" }
 zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref = "zip4j" }
-commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commons-compress" }
 xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 junrar = { group = "com.github.junrar", name = "junrar", version.ref = "junrar" }
 

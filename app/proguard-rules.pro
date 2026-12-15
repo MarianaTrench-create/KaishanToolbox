@@ -17,7 +17,10 @@
 -dontwarn org.apache.poi.**
 -keep class org.apache.xmlbeans.** { *; }
 -dontwarn org.apache.xmlbeans.**
+-keep class com.fasterxml.aalto.stax.** { *; }
+-dontwarn com.fasterxml.aalto.**
 -dontwarn org.apache.logging.log4j.**
 -dontwarn com.microsoft.schemas.**
 -keep class androidx.media3.** { *; }
+-dontwarn org.slf4j.impl.StaticLoggerBinder
 
