@@ -6,7 +6,7 @@
 
 **Architecture:** Single-module Kotlin + Jetpack Compose app. Pure algorithms live in `core/` and are covered by JVM tests; Android-heavy processors live in `tools/`; screens compose file pickers, processors and export actions.
 
-**Tech Stack:** AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.09.00, ML Kit, PDFBox Android, Zip4j, Commons Compress, Junrar, ZXing, Android MediaCodec/MediaMuxer.
+**Tech Stack:** AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.09.00, OpenCV, ML Kit, PDFBox Android, POI on Android 5.2.5-4, Zip4j, Commons Compress, Junrar, ZXing, AndroidX Media3 Transformer.
 
 **Spec:** `docs/architecture.md`
 
@@ -29,25 +29,25 @@
 3. Add FileProvider and app resources.
 4. Run `testDebugUnitTest assembleDebug`; commit.
 
-### Task 2: Pure core contracts with failing tests first
+### Task 2: Business contracts with failing tests first
 
-**Files:** `core/CompressionMath.kt`, `core/VideoBitrateCalculator.kt`, `core/IdPhotoSpec.kt`, `core/PageRangeParser.kt`, `core/ArchivePathPolicy.kt`, `core/BatchNamer.kt`, `core/FormulaNormalizer.kt`, `core/DocumentGeometry.kt`, `core/TiffCodec.kt`, `core/OfficeTextExtractor.kt`.
+**Files:** `core/CompressionMath.kt`, `core/VideoBitrateCalculator.kt`, `core/IdPhotoSpec.kt`, `core/PageRangeParser.kt`, `core/ArchivePathPolicy.kt`, `core/BatchNamer.kt`, `core/FormulaNormalizer.kt`, `core/DocumentGeometry.kt`.
 
-1. Write JUnit tests for aspect-preserving resize, target KB scaling, video bitrate floor, ID-photo pixel sizes, page range parsing, path traversal rejection, batch names, formula LaTeX conversion, corner ordering/homography, TIFF header parsing and OOXML text extraction.
+1. Write JUnit tests for aspect-preserving resize, target KB scaling, video bitrate floor, ID-photo pixel sizes, page range parsing, path traversal rejection, batch names, formula LaTeX conversion and OpenCV contour corner ordering.
 2. Run tests and confirm the missing implementations fail.
 3. Implement minimal production logic until tests pass.
 4. Run the full unit suite and commit.
 
-### Task 3: Android media, export and document processors
+### Task 3: Library-backed processors and export
 
-**Files:** `core/ImageOps.kt`, `core/ExportStore.kt`, `core/PdfProcessor.kt`, `core/OfficePdfConverter.kt`, `core/ArchiveProcessor.kt`, `core/VideoTranscoder.kt`, `core/MlKitProcessors.kt`, `core/QrCodec.kt`.
+**Files:** `core/ImageOps.kt`, `core/ExportStore.kt`, `core/PdfProcessor.kt`, `core/OfficePdfConverter.kt`, `core/ArchiveProcessor.kt`, `core/VideoCompressor.kt`, `core/MlKitProcessors.kt`, `core/QrCodec.kt`.
 
-1. Image ops: decode, crop, perspective, enhance, black-white, worksheet restoration, background flood-fill, portrait segmentation, mosaic/blur, watermark, editor compositing, stitch/split, compression and format conversion.
+1. Image ops: OpenCV document contour/warp, CLAHE/threshold, HSV + inpaint worksheet restoration, GrabCut and ML Kit portrait segmentation, Gaussian blur/mosaic, plus standard Canvas composition for stitch/split/watermark/editor and Bitmap compression.
 2. Export store: write Downloads/KaishanToolbox via MediaStore, share/open helpers and temporary camera files.
-3. PDF: image→PDF, PDF→images, merge, split/extract, reorder, delete, rotate, compress, annotations, searchable PDF.
-4. Office: TXT/HTML/DOCX/XLSX/PPTX to paginated PDF.
-5. Archives: ZIP password create/extract, 7Z create/password extract, TAR/GZIP create/extract, RAR extract, Zip Slip protection.
-6. Video: synchronous MediaCodec transcoder to H.264/AAC MP4 and audio remux.
+3. PDF: PDFBox for image→PDF, merge, split/extract, reorder, delete, rotate, annotations and searchable PDF; PDFRenderer/PdfDocument for rasterization and compression.
+4. Office: POI Android reads DOCX/XLSX/PPTX; TXT/HTML read directly; PDFBox emits paginated PDF.
+5. Archives: Zip4j password ZIP, Commons Compress 7Z/TAR/GZIP, Junrar, XZ; security wrapper rejects traversal.
+6. Video: Media3 Transformer transcode to bitrate-limited H.264/AAC MP4.
 7. ML Kit: OCR, barcode scanning, selfie segmentation; ZXing QR generation.
 8. Compile and add device tests for processors; commit.
 

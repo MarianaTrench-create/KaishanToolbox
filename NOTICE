@@ -1,0 +1,62 @@
+开山工具箱（Kaishan Toolbox）
+Copyright 2026 Kaishan Toolbox Contributors
+
+本文件汇总项目使用的第三方组件和资源。各组件仍归其原作者所有，
+并适用各自许可证；本项目 Apache-2.0 许可证不覆盖下列第三方组件。
+
+1. OpenCV 4.14.0
+   Copyright OpenCV Foundation and contributors
+   License: Apache License 2.0
+   https://github.com/opencv/opencv
+
+2. AndroidX / Jetpack Compose / Media3 1.11.1
+   Copyright The Android Open Source Project
+   License: Apache License 2.0
+   https://github.com/androidx/androidx
+
+3. ML Kit（文字识别、条码扫描、人像分割）与 Google Play Services Task API
+   Copyright Google LLC
+   License/Terms: Google APIs Terms of Service and ML Kit SDK terms
+   https://developers.google.com/ml-kit/terms
+   ML Kit SDK、二进制模型和运行时不属于本项目 Apache-2.0 授权范围。
+
+4. ZXing Core 3.5.4
+   Copyright ZXing authors
+   License: Apache License 2.0
+   https://github.com/zxing/zxing
+
+5. PDFBox Android 2.0.27.0（Tom Roush）
+   Copyright Tom Roush and Apache PDFBox contributors
+   License: Apache License 2.0
+   https://github.com/TomRoush/PdfBox-Android
+
+6. POI on Android 5.2.5-4（centic9/poi-on-android）
+   Copyright Dominik Stadler and Apache POI contributors
+   License: Apache License 2.0
+   https://github.com/centic9/poi-on-android
+   该 shaded 包内含 Apache POI、Apache XMLBeans、Aalto XML、
+   Apache Commons Compress、Apache Commons IO 等组件，均按各自
+   Apache-2.0 声明分发。
+
+7. Zip4j 2.11.5
+   Copyright Lingala and contributors
+   License: Apache License 2.0
+   https://github.com/zip4j/zip4j
+
+8. XZ for Java 1.10
+   Copyright Lasse Collin
+   License: Public Domain
+   https://tukaani.org/xz/java.html
+
+9. Junrar 7.5.5
+   Copyright Junrar contributors; based on UnRAR by Alexander Roshal
+   License: UnRAR freeware license terms
+   https://github.com/junrar/junrar
+   本项目仅使用 Junrar 读取和解压 RAR，不用于创建 RAR 兼容压缩器。
+
+10. Droid Sans Fallback Full
+   Copyright The Android Open Source Project
+   License: Apache License 2.0
+   Source: AOSP platform_frameworks_base/data/fonts
+   用于 PDF 中文文字嵌入与检索。
+
