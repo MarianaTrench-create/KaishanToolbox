@@ -6,10 +6,13 @@ core-ktx = "1.19.1"
 activity-compose = "1.13.0"
 lifecycle = "2.11.0"
 coroutines = "1.11.0"
+opencv = "4.14.0"
+media3 = "1.11.1"
 mlkit-text = "16.0.1"
 mlkit-barcode = "17.3.0"
 mlkit-selfie = "16.0.0-beta6"
 zxing = "3.5.4"
+poi-android = "3.17"
 pdfbox = "2.0.27.0"
 zip4j = "2.11.5"
 commons-compress = "1.28.0"
@@ -27,6 +30,7 @@ androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lif
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
 
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
@@ -43,8 +47,14 @@ mlkit-text-recognition-chinese = { group = "com.google.mlkit", name = "text-reco
 mlkit-barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkit-barcode" }
 mlkit-segmentation-selfie = { group = "com.google.mlkit", name = "segmentation-selfie", version.ref = "mlkit-selfie" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
+opencv = { group = "org.opencv", name = "opencv", version.ref = "opencv" }
 
+poi-android = { group = "com.github.SUPERCILEX.poi-android", name = "poi", version.ref = "poi-android" }
+poi-android-proguard = { group = "com.github.SUPERCILEX.poi-android", name = "proguard", version.ref = "poi-android" }
 pdfbox-android = { group = "com.tom-roush", name = "pdfbox-android", version.ref = "pdfbox" }
+media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
+media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
+media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3" }
 zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref = "zip4j" }
 commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commons-compress" }
 xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }

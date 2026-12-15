@@ -45,6 +45,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    defaultConfig {
+        ndk {
+            // OpenCV ships four ABIs; phone distribution targets real devices only.
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -71,6 +78,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -83,8 +91,14 @@ dependencies {
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.mlkit.segmentation.selfie)
     implementation(libs.zxing.core)
+    implementation(libs.opencv)
 
+    implementation(libs.poi.android)
+    implementation(libs.poi.android.proguard)
     implementation(libs.pdfbox.android)
+    implementation(libs.media3.transformer)
+    implementation(libs.media3.effect)
+    implementation(libs.media3.common)
     implementation(libs.zip4j)
     implementation(libs.commons.compress)
     implementation(libs.xz)

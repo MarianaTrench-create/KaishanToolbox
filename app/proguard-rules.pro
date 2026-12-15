@@ -11,4 +11,13 @@
 -keep class net.lingala.zip4j.** { *; }
 -dontwarn net.lingala.zip4j.**
 -keep class com.google.zxing.** { *; }
+-keep class org.opencv.** { *; }
+-dontwarn org.opencv.**
+-keep class org.apache.poi.** { *; }
+-dontwarn org.apache.poi.**
+-keep class org.apache.xmlbeans.** { *; }
+-dontwarn org.apache.xmlbeans.**
+-dontwarn org.apache.logging.log4j.**
+-dontwarn com.microsoft.schemas.**
+-keep class androidx.media3.** { *; }
 
