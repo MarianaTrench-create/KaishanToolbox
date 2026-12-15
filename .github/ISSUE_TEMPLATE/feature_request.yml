@@ -1,0 +1,29 @@
+name: 功能建议
+description: 建议新工具、参数或体验改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 说明面向什么用户、解决什么问题。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+    validations:
+      required: true
+  - type: dropdown
+    id: offline
+    attributes:
+      label: 是否可以完全离线完成
+      options:
+        - 可以
+        - 需要可选联网能力
+        - 不确定
+    validations:
+      required: true
+

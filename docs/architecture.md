@@ -24,7 +24,7 @@
 - ML Kit 条码扫描与人像分割：二维码和主体抠图
 - ZXing Core：二维码生成
 - PDFBox Android：PDF 合并、拆分、旋转、提取、批注与可搜索 PDF
-- Apache POI Android：DOCX、XLSX、PPTX 读取
+- POI on Android 5.2.5-4（centic9）：DOCX、XLSX、PPTX 读取
 - Zip4j、Apache Commons Compress、Junrar、XZ：压缩包创建与解压
 - AndroidX Media3 Transformer：视频压缩与 MP4 输出
 - Android `PdfDocument`/`PdfRenderer`、`StaticLayout`：图片与 Office 内容转 PDF
@@ -34,7 +34,7 @@
 - 不申请全盘存储权限；输入通过系统文件选择器或系统相机获得临时授权。
 - 结果写入系统“下载”目录下的 `KaishanToolbox` 子目录，或应用私有工作目录。
 - 相机拍照使用 `FileProvider` 临时 URI；不申请常驻相机权限。
-- 所有识别、压缩、转码和文档转换都在本机完成，不调用远程接口。
+- 所有识别、压缩、转码和文档转换都在本机完成，不调用远程接口；合并清单显式移除依赖带入的 `INTERNET` 与 `ACCESS_NETWORK_STATE` 权限。
 - 删除 EXIF 的方式是把像素重新编码为新的 JPEG/PNG，而不是只修改扩展名。
 
 ## 18 项功能实现方案
@@ -48,7 +48,7 @@
 ### 图像处理
 
 4. **试卷还原**：用 OpenCV HSV 色彩分割提取彩色笔迹，再使用 OpenCV `inpaint` 修复并增强纸面；支持阈值调节。
-5. **抠图**：支持 OpenCV GrabCut 自动主体分割、ML Kit 人像分割，以及基于掩膜的背景替换。
+5. **抠图**：支持 OpenCV GrabCut 自动主体分割、ML Kit 人像分割和手动擦除残留背景。
 6. **标准证件照**：内置一寸（25×35 mm）、小一寸（22×32 mm）、大一寸（33×48 mm）、二寸（35×49 mm）、小二寸（35×45 mm）；300 DPI 计算像素尺寸，支持白/蓝/红背景和指定 KB 内压缩。
 7. **基础图片编辑**：旋转、水平/垂直翻转、缩放、自由画笔、添加文字与矩形标注，结果导出为新图片。
 8. **图片压缩**：支持质量滑块、最大边长限制和指定 KB 目标；二分/递进调整 JPEG 质量，必要时等比缩小尺寸。
@@ -60,7 +60,7 @@
 
 12. **PDF 工具箱**：图片转 PDF、PDF 转图片、多 PDF 合并、按页码拆分/提取、按页码重排、删页、旋转和重渲染压缩。
 13. **PDF 批注**：渲染 PDF 页面后叠加高亮、下划线、自由手写与文字批注；保存时把批注扁平化到新 PDF，原文件不改动。
-14. **Office 转 PDF**：用 Apache POI Android 读取 DOCX、XLSX、PPTX，再通过 PDFBox/Android 排版输出 PDF；TXT/HTML 直接排版。不承诺保留复杂样式、动画或图表。
+14. **Office 转 PDF**：用 POI on Android 5.2.5-4 读取 DOCX、XLSX、PPTX，再通过 PDFBox 排版输出 PDF；TXT/HTML 直接排版。不承诺保留复杂样式、动画或图表。
 
 ### 文件处理
 

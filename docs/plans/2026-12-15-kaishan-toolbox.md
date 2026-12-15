@@ -6,7 +6,7 @@
 
 **Architecture:** Single-module Kotlin + Jetpack Compose app. Pure algorithms live in `core/` and are covered by JVM tests; Android-heavy processors live in `tools/`; screens compose file pickers, processors and export actions.
 
-**Tech Stack:** AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.09.00, OpenCV, ML Kit, PDFBox Android, Apache POI Android, Zip4j, Commons Compress, Junrar, ZXing, AndroidX Media3 Transformer.
+**Tech Stack:** AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.09.00, OpenCV, ML Kit, PDFBox Android, POI on Android 5.2.5-4, Zip4j, Commons Compress, Junrar, ZXing, AndroidX Media3 Transformer.
 
 **Spec:** `docs/architecture.md`
 
